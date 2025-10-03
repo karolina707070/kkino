@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список фильмов</title>
+</head>
+<body>
+    <h1>Список фильмов</h1>
+    <div>
+        {% for movie in movies %}
+            <div>
+                <h3><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></h3>
+                <p>Год: {{ movie.year }}</p>
+                <p>Описание: {{ movie.description }}</p>
+                <p>Жанры:
+                    {% for genre in movie.genres.all %}
+                        {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <p>Количество отзывов: {{ movie.reviews.count }}</p>
+            </div>
+        {% empty %}
+            <p>Фильмы не найдены</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

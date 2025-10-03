@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список фильмов</title>
+</head>
+<body>
+<h1>Список фильмов</h1>
+
+{% for movie in movies %}
+<div>
+    <h3>{{ movie.title }}</h3>
+    <p>Год выпуска: {{ movie.year }}</p>
+    <p>Список жанров:
+        {% for genre in movie.genres.all %}
+            {{ genre.name }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+    <p>Средняя оценка:
+    {% if movie.avg_rating %}
+        {{ movie.avg_rating }}
+    {% else %}
+        Нет оценок
+    {% endif %}
+</p>
+    <p>Количество отзывов: {{ movie.reviews.count }}</p>
+    <hr>
+</div>
+{% empty %}
+<p>Фильмы не найдены</p>
+{% endfor %}
+
+</body>
+</html>
